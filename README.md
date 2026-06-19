@@ -36,6 +36,40 @@ uv run pytest -q
 
 You should see all tests pass at every commit on `main`. If a lesson has 4 tests, you will see `4 passed in 0.0Xs`.
 
+## Commit walkthrough
+
+Step through the lessons chronologically. Each commit leaves the tree in a runnable state — `uv run pytest -q` works at every commit.
+
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`7584d82`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/7584d82) | Project scaffold — `pyproject.toml`, package skeleton, smoke test. |
+| 1 | [`d578b23`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/d578b23) | `@field_validator(mode='before')` — coerce CSV string into `list[str]`. |
+| 2 | [`996d821`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/996d821) | `@field_validator(mode='after')` — normalize email + enforce domain allowlist. |
+| 3 | [`6b18a31`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/6b18a31) | `@model_validator(mode='after')` — cross-field rule (`password == password_confirm`). |
+| 4 | [`2320d26`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/2320d26) | `@model_validator(mode='before')` — reshape legacy `full_name` into `first_name`/`last_name`. |
+| 5 | [`ab719c4`](https://github.com/vytharion/pydantic-v2-field-validator-vs-model-validator/commit/ab719c4) | `@computed_field` — v2 replacement for v1 "validator-as-derived-property". |
+
+To replay a specific step:
+
+```bash
+git checkout d578b23
+uv run pytest -q
+```
+
+## Repo layout
+
+```
+src/
+  validators_demo/
+    __init__.py                  — package marker, no runtime code
+    lesson1_field_before.py      — @field_validator(mode='before') coercion
+    lesson2_field_after.py       — @field_validator(mode='after') invariant
+    lesson3_model_after.py       — @model_validator(mode='after') cross-field
+    lesson4_model_before.py      — @model_validator(mode='before') reshape
+    lesson5_computed_field.py    — @computed_field derived property
+tests/                           — one test file per lesson, 21 tests total
+```
+
 ## License
 
 MIT.
